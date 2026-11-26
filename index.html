@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EncycloQuiz 98 - Édition Multimédia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="fenetre-encarta">
+        <!-- Barre de titre style Windows 95/98 -->
+        <header class="barre-titre">
+            <span>📚 EncycloQuiz 98 - Édition Multimédia</span>
+            <span id="compteur">Initialisation...</span>
+        </header>
+
+        <!-- Zone principale -->
+        <main class="contenu">
+            <div class="entete-question">
+                <span class="badge-categorie" id="categorie">Chargement</span>
+                <button id="btn-son" class="btn-son" title="Activer/Couper les bruitages">🔊 Son : Activé</button>
+            </div>
+
+            <h2 id="question-texte">Préparation de l'encyclopédie...</h2>
+
+            <!-- Boutons de réponses -->
+            <div id="zone-reponses" class="grille-reponses"></div>
+
+            <!-- Fiche encyclopédique (cachée au début) -->
+            <section id="fiche-encyclopedie" class="fiche-cachee">
+                <div class="fiche-header" id="statut-reponse">Résultat</div>
+                <div class="fiche-corps">
+                    <img id="fiche-image" src="" alt="Illustration encyclopédique">
+                    <div class="fiche-texte">
+                        <h3 id="fiche-titre">Titre de l'article</h3>
+                        <p id="fiche-explication">Explication détaillée...</p>
+                    </div>
+                </div>
+                <button id="btn-suivant" class="btn-action">Article suivant ➔</button>
+            </section>
+        </main>
+
+        <!-- Barre d'état intelligente en bas -->
+        <footer class="barre-etat">
+            <span id="statut-connexion">⚪ Vérification du réseau...</span>
+            <span id="score-affichage">Score : 0</span>
+        </footer>
+    </div>
+
+    <!-- Chargement de la base de secours AVANT le script principal -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

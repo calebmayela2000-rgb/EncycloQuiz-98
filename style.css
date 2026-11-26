@@ -1,0 +1,220 @@
+/* =========================================
+   STYLE GLOBAL & BUREAU (Ordinateur)
+   ========================================= */
+* {
+    box-sizing: border-box; /* Évite que les marges internes ne déforment les boîtes */
+}
+
+body {
+    background-color: #2b4c59; /* Bleu pétrole rétro */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.fenetre-encarta {
+    background-color: #e4e1d8; /* Beige papier encyclopédie */
+    width: 90%;
+    max-width: 700px;
+    border: 3px solid #ffffff;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.barre-titre {
+    background: linear-gradient(90deg, #000080, #1084d0); /* Dégradé bleu classique */
+    color: white;
+    padding: 8px 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenu {
+    padding: 25px;
+}
+
+.badge-categorie {
+    display: inline-block;
+    background-color: #8b0000;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-top: 5px;
+    color: #1a1a1a;
+    font-family: Georgia, serif; /* Police éditoriale */
+}
+
+.grille-reponses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-reponse {
+    background-color: #f4f3ef;
+    border: 2px solid #888;
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.btn-reponse:hover:not(:disabled) {
+    background-color: #d6e4f0;
+    border-color: #000080;
+}
+
+.btn-reponse.correct {
+    background-color: #c8e6c9;
+    border-color: #2e7d32;
+    font-weight: bold;
+}
+
+.btn-reponse.incorrect {
+    background-color: #ffcdd2;
+    border-color: #c62828;
+}
+
+/* =========================================
+   FICHE ENCYCLOPÉDIQUE
+   ========================================= */
+.fiche-cachee {
+    display: none;
+}
+
+#fiche-encyclopedie {
+    margin-top: 25px;
+    background-color: #fffdf7;
+    border: 2px solid #b5a689;
+    padding: 15px;
+}
+
+.fiche-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ccc;
+}
+
+.fiche-corps {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.fiche-corps img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 2px solid #555;
+    background-color: #ddd;
+    flex-shrink: 0; /* Empêche l'image d'être écrasée par un long texte */
+}
+
+.fiche-texte h3 {
+    margin: 0 0 8px 0;
+    font-family: Georgia, serif;
+    color: #000080;
+}
+
+.fiche-texte p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.btn-action {
+    margin-top: 15px;
+    background-color: #000080;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+    float: right;
+}
+
+.btn-action:hover {
+    background-color: #1084d0;
+}
+
+.contenu::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.barre-etat {
+    background-color: #d0cdc2;
+    border-top: 1px solid #999;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    color: #333;
+}
+
+/* =========================================
+   ADAPTATION POUR SMARTPHONES (Responsive)
+   ========================================= */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start; /* Aligne la fenêtre en haut de l'écran */
+        padding: 10px;
+    }
+
+    .fenetre-encarta {
+        width: 100%; /* Prend toute la largeur disponible */
+    }
+
+    .barre-titre {
+        font-size: 0.9rem; /* Évite que le titre ne passe sur deux lignes */
+    }
+
+    .contenu {
+        padding: 15px; /* Marges intérieures plus compactes */
+    }
+
+    /* Les 4 réponses passent sur 1 seule colonne (plus facile au doigt) */
+    .grille-reponses {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .btn-reponse {
+        padding: 14px; /* Boutons un peu plus hauts pour le tactile */
+    }
+
+    /* L'image passe au-dessus du texte dans la fiche Encarta */
+    .fiche-corps {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fiche-corps img {
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+    }
+
+    .btn-action {
+        width: 100%; /* Bouton "Suivant" pleine largeur */
+        float: none;
+    }
+}
