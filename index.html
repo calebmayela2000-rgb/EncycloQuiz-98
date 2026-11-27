@@ -3,23 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EncycloQuiz 98 - Édition Multimédia</title>
+    <title>EncycloQuiz - Édition Multimédia</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-90s">
 
     <div class="fenetre-encarta">
-        <!-- Barre de titre style Windows 95/98 -->
+        <!-- Barre de titre -->
         <header class="barre-titre">
-            <span>📚 EncycloQuiz 98 - Édition Multimédia</span>
-            <span id="compteur">Initialisation...</span>
+            <span>📚 EncycloQuiz — Culture Générale</span>
+            <div class="actions-titre">
+                <button id="btn-theme" type="button" class="btn-mini">🎨 Thème : Années 90</button>
+                <span id="compteur">Initialisation...</span>
+            </div>
         </header>
+
+        <!-- Barre de configuration (Thème & Niveau) -->
+        <section class="barre-filtres">
+            <label>
+                Thématique :
+                <select id="select-categorie">
+                    <option value="all">Toutes les thématiques</option>
+                    <option value="histoire">Histoire</option>
+                    <option value="geographie">Géographie</option>
+                    <option value="sciences">Sciences</option>
+                    <option value="arts_litterature">Arts &amp; Littérature</option>
+                    <option value="tv_cinema">TV &amp; Cinéma</option>
+                    <option value="sport">Sport</option>
+                    <option value="musique">Musique</option>
+                    <option value="actualite">Actualité</option>
+                </select>
+            </label>
+
+            <label>
+                Niveau :
+                <select id="select-difficulte">
+                    <option value="all">Tous niveaux</option>
+                    <option value="facile">Facile</option>
+                    <option value="moyen">Moyen</option>
+                    <option value="difficile">Difficile</option>
+                </select>
+            </label>
+
+            <button id="btn-lancer" type="button" class="btn-secondaire">Nouvelle série (10 Q)</button>
+        </section>
 
         <!-- Zone principale -->
         <main class="contenu">
             <div class="entete-question">
-                <span class="badge-categorie" id="categorie">Chargement</span>
-                <button id="btn-son" class="btn-son" title="Activer/Couper les bruitages">🔊 Son : Activé</button>
+                <div class="badges-groupe">
+                    <span class="badge-categorie" id="categorie">Chargement</span>
+                    <span class="badge-niveau" id="niveau">Niveau</span>
+                </div>
+                <button id="btn-son" type="button" class="btn-son" title="Activer/Couper les bruitages">🔊 Son : Activé</button>
             </div>
 
             <h2 id="question-texte">Préparation de l'encyclopédie...</h2>
@@ -27,7 +63,7 @@
             <!-- Boutons de réponses -->
             <div id="zone-reponses" class="grille-reponses"></div>
 
-            <!-- Fiche encyclopédique (cachée au début) -->
+            <!-- Fiche encyclopédique -->
             <section id="fiche-encyclopedie" class="fiche-cachee">
                 <div class="fiche-header" id="statut-reponse">Résultat</div>
                 <div class="fiche-corps">
@@ -37,20 +73,20 @@
                         <p id="fiche-explication">Explication détaillée...</p>
                     </div>
                 </div>
-                <button id="btn-suivant" class="btn-action">Article suivant ➔</button>
+                <div class="zone-suivant">
+                    <button id="btn-suivant" type="button" class="btn-action">Article suivant ➔</button>
+                </div>
             </section>
         </main>
 
-        <!-- Barre d'état intelligente en bas -->
+        <!-- Barre d'état en bas -->
         <footer class="barre-etat">
             <span id="statut-connexion">⚪ Vérification du réseau...</span>
             <span id="score-affichage">Score : 0</span>
         </footer>
     </div>
 
-    <!-- Chargement de la base de secours AVANT le script principal -->
     <script src="questions.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
