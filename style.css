@@ -1,92 +1,127 @@
 /* =========================================
-   STYLE GLOBAL & BUREAU (Ordinateur)
+   STYLE GLOBAL & RESPONSIVE
    ========================================= */
 * {
-    box-sizing: border-box; /* Évite que les marges internes ne déforment les boîtes */
+    box-sizing: border-box;
 }
 
 body {
-    background-color: #2b4c59; /* Bleu pétrole rétro */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 16px;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 .fenetre-encarta {
-    background-color: #e4e1d8; /* Beige papier encyclopédie */
-    width: 90%;
-    max-width: 700px;
-    border: 3px solid #ffffff;
-    border-right-color: #555555;
-    border-bottom-color: #555555;
-    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 760px;
+    transition: all 0.25s ease;
 }
 
 .barre-titre {
-    background: linear-gradient(90deg, #000080, #1084d0); /* Dégradé bleu classique */
-    color: white;
-    padding: 8px 12px;
+    padding: 10px 14px;
     font-weight: bold;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+}
+
+.actions-titre {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.barre-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+}
+
+.barre-filtres label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.barre-filtres select {
+    padding: 5px 8px;
+    font-size: 0.9rem;
 }
 
 .contenu {
-    padding: 25px;
+    padding: 24px;
 }
 
-.badge-categorie {
-    display: inline-block;
-    background-color: #8b0000;
-    color: white;
-    padding: 4px 10px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    text-transform: uppercase;
+.entete-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 10px;
 }
 
+.badges-groupe {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.badge-categorie,
+.badge-niveau {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
 h2 {
-    margin-top: 5px;
-    color: #1a1a1a;
-    font-family: Georgia, serif; /* Police éditoriale */
+    margin: 8px 0 18px;
+    font-size: 1.35rem;
+    line-height: 1.35;
 }
 
 .grille-reponses {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-top: 20px;
 }
 
 .btn-reponse {
-    background-color: #f4f3ef;
-    border: 2px solid #888;
-    padding: 12px;
+    padding: 12px 14px;
     font-size: 1rem;
     cursor: pointer;
     text-align: left;
-    transition: background 0.2s;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
-.btn-reponse:hover:not(:disabled) {
-    background-color: #d6e4f0;
-    border-color: #000080;
+.btn-reponse:disabled {
+    cursor: default;
 }
 
 .btn-reponse.correct {
-    background-color: #c8e6c9;
-    border-color: #2e7d32;
+    background-color: #c8e6c9 !important;
+    border-color: #2e7d32 !important;
+    color: #1b5e20 !important;
     font-weight: bold;
 }
 
 .btn-reponse.incorrect {
-    background-color: #ffcdd2;
-    border-color: #c62828;
+    background-color: #ffcdd2 !important;
+    border-color: #c62828 !important;
+    color: #b71c1c !important;
 }
 
 /* =========================================
@@ -96,24 +131,22 @@ h2 {
     display: none;
 }
 
-#fiche-encyclopedie {
-    margin-top: 25px;
-    background-color: #fffdf7;
-    border: 2px solid #b5a689;
-    padding: 15px;
+.fiche-visible {
+    display: block;
+    margin-top: 24px;
+    padding: 16px;
 }
 
 .fiche-header {
     font-weight: bold;
     font-size: 1.1rem;
     margin-bottom: 12px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid #ccc;
+    padding-bottom: 6px;
 }
 
 .fiche-corps {
     display: flex;
-    gap: 15px;
+    gap: 16px;
     align-items: flex-start;
 }
 
@@ -121,87 +154,291 @@ h2 {
     width: 140px;
     height: 140px;
     object-fit: cover;
-    border: 2px solid #555;
-    background-color: #ddd;
-    flex-shrink: 0; /* Empêche l'image d'être écrasée par un long texte */
+    flex-shrink: 0;
 }
 
 .fiche-texte h3 {
     margin: 0 0 8px 0;
-    font-family: Georgia, serif;
-    color: #000080;
+    font-size: 1.1rem;
 }
 
 .fiche-texte p {
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: #333;
+}
+
+.zone-suivant {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.btn-action,
+.btn-secondaire,
+.btn-son,
+.btn-mini {
+    cursor: pointer;
+    font-size: 0.9rem;
 }
 
 .btn-action {
-    margin-top: 15px;
-    background-color: #000080;
-    color: white;
-    border: none;
     padding: 10px 18px;
     font-size: 1rem;
-    cursor: pointer;
-    float: right;
-}
-
-.btn-action:hover {
-    background-color: #1084d0;
-}
-
-.contenu::after {
-    content: "";
-    display: table;
-    clear: both;
+    font-weight: bold;
 }
 
 .barre-etat {
-    background-color: #d0cdc2;
-    border-top: 1px solid #999;
-    padding: 6px 12px;
+    padding: 8px 14px;
     font-size: 0.85rem;
     display: flex;
     justify-content: space-between;
-    color: #333;
+    gap: 10px;
 }
 
 /* =========================================
-   ADAPTATION POUR SMARTPHONES (Responsive)
+   THÈME 1 : ANNÉES 90 (Style Encarta / Win98)
    ========================================= */
-@media (max-width: 600px) {
+body.theme-90s {
+    background-color: #2b4c59;
+}
+
+body.theme-90s .fenetre-encarta {
+    background-color: #e4e1d8;
+    color: #1a1a1a;
+    border: 3px solid #ffffff;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-90s .barre-titre {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #ffffff;
+}
+
+body.theme-90s .barre-filtres {
+    background-color: #d8d4c8;
+    border-bottom: 2px solid #9e9a8e;
+}
+
+body.theme-90s .barre-filtres select,
+body.theme-90s .btn-secondaire,
+body.theme-90s .btn-son,
+body.theme-90s .btn-mini {
+    background-color: #f4f3ef;
+    color: #111111;
+    border: 2px solid #ffffff;
+    border-right-color: #666666;
+    border-bottom-color: #666666;
+}
+
+body.theme-90s .badge-categorie {
+    background-color: #8b0000;
+    color: #ffffff;
+}
+
+body.theme-90s .badge-niveau {
+    background-color: #2b4c59;
+    color: #ffffff;
+}
+
+body.theme-90s h2,
+body.theme-90s .fiche-texte h3 {
+    font-family: Georgia, serif;
+}
+
+body.theme-90s .fiche-texte h3 {
+    color: #000080;
+}
+
+body.theme-90s .btn-reponse {
+    background-color: #f4f3ef;
+    color: #111111;
+    border: 2px solid #ffffff;
+    border-right-color: #777777;
+    border-bottom-color: #777777;
+}
+
+body.theme-90s .btn-reponse:hover:not(:disabled) {
+    background-color: #d6e4f0;
+    border-color: #000080;
+}
+
+body.theme-90s .fiche-visible {
+    background-color: #fffdf7;
+    border: 2px solid #b5a689;
+}
+
+body.theme-90s .fiche-header {
+    border-bottom: 1px solid #ccc;
+}
+
+body.theme-90s .fiche-corps img {
+    border: 2px solid #555555;
+    background-color: #ddd;
+}
+
+body.theme-90s .btn-action {
+    background-color: #000080;
+    color: #ffffff;
+    border: 2px solid #6fa8dc;
+    border-right-color: #000040;
+    border-bottom-color: #000040;
+}
+
+body.theme-90s .btn-action:hover {
+    background-color: #1084d0;
+}
+
+body.theme-90s .barre-etat {
+    background-color: #d0cdc2;
+    border-top: 2px solid #9e9a8e;
+    color: #333333;
+}
+
+/* =========================================
+   THÈME 2 : MODERNE
+   ========================================= */
+body.theme-moderne {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+body.theme-moderne .fenetre-encarta {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    border: 1px solid #e2e8f0;
+}
+
+body.theme-moderne .barre-titre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 14px 20px;
+}
+
+body.theme-moderne .barre-filtres {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 20px;
+}
+
+body.theme-moderne .barre-filtres select,
+body.theme-moderne .btn-secondaire,
+body.theme-moderne .btn-son,
+body.theme-90s .btn-mini {
+    border-radius: 8px;
+}
+
+body.theme-moderne .barre-filtres select {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+}
+
+body.theme-moderne .btn-secondaire,
+body.theme-moderne .btn-son,
+body.theme-moderne .btn-mini {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border: none;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+
+body.theme-moderne .btn-secondaire:hover,
+body.theme-moderne .btn-son:hover,
+body.theme-moderne .btn-mini:hover {
+    background-color: #cbd5e1;
+}
+
+body.theme-moderne .badge-categorie {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 999px;
+}
+
+body.theme-moderne .badge-niveau {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-radius: 999px;
+}
+
+body.theme-moderne .btn-reponse {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+body.theme-moderne .btn-reponse:hover:not(:disabled) {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+body.theme-moderne .fiche-visible {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+body.theme-moderne .fiche-header {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.theme-moderne .fiche-corps img {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #e2e8f0;
+}
+
+body.theme-moderne .fiche-texte h3 {
+    color: #1e3a8a;
+}
+
+body.theme-moderne .btn-action {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+}
+
+body.theme-moderne .btn-action:hover {
+    background-color: #1d4ed8;
+}
+
+body.theme-moderne .barre-etat {
+    background-color: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 10px 20px;
+}
+
+/* =========================================
+   ADAPTATION SMARTPHONES
+   ========================================= */
+@media (max-width: 640px) {
     body {
-        align-items: flex-start; /* Aligne la fenêtre en haut de l'écran */
+        align-items: flex-start;
         padding: 10px;
     }
 
-    .fenetre-encarta {
-        width: 100%; /* Prend toute la largeur disponible */
-    }
-
     .barre-titre {
-        font-size: 0.9rem; /* Évite que le titre ne passe sur deux lignes */
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .contenu {
-        padding: 15px; /* Marges intérieures plus compactes */
+        padding: 16px;
     }
 
-    /* Les 4 réponses passent sur 1 seule colonne (plus facile au doigt) */
     .grille-reponses {
         grid-template-columns: 1fr;
-        gap: 10px;
     }
 
-    .btn-reponse {
-        padding: 14px; /* Boutons un peu plus hauts pour le tactile */
-    }
-
-    /* L'image passe au-dessus du texte dans la fiche Encarta */
     .fiche-corps {
         flex-direction: column;
         align-items: center;
@@ -209,12 +446,12 @@ h2 {
 
     .fiche-corps img {
         width: 100%;
-        max-width: 250px;
+        max-width: 260px;
         height: auto;
     }
 
+    .zone-suivant,
     .btn-action {
-        width: 100%; /* Bouton "Suivant" pleine largeur */
-        float: none;
+        width: 100%;
     }
 }
